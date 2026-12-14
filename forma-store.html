@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA — Магазин дизайнерской мебели и архитектурного света</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE4;
+      --ink: #161614;
+      --muted: #68645C;
+      --accent: #A65134;
+      --accent-dark: #873E26;
+      --line: rgba(22, 22, 20, 0.12);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(22, 22, 20, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+    }
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--accent); }
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .cart-btn:hover .cart-count { background: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 600;
+      line-height: 1.04;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+      background: var(--surface-alt);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+    }
+    .hero-badge strong { display: block; font-size: 13px; }
+
+    /* Catalog toolbar */
+    .catalog-section { padding: 52px 0 72px; }
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill:hover { border-color: var(--ink); color: var(--ink); }
+    .pill.active {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+    .sort-select {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .product-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-thumb img { transform: scale(1.04); }
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .product-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .product-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .product-title {
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .product-desc {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .product-price {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .btn-card {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-card:hover { background: var(--ink); color: #FFF; }
+
+    /* Modal (Product Configurator) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 20, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .modal-img {
+      background: var(--surface-alt);
+      min-height: 280px;
+    }
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .opt-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .opt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: #FDF4F1;
+      color: var(--accent-dark);
+    }
+
+    /* Slide-out Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 20, 0.45);
+      z-index: 70;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.16);
+    }
+    .drawer-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .qty-box span {
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .promo-row input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .drawer-foot {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .checkout-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .checkout-fields input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .modal-card { grid-template-columns: 1fr; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand-group">
+      <a href="./" class="back-link">← Портфолио</a>
+      <a href="#" class="brand">FORMA</a>
+    </div>
+    <div class="header-controls">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Поиск мебели и света..." oninput="renderCatalog()" />
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        Корзина <span class="cart-count" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">Коллекция Осень / Зима · В наличии и под заказ</span>
+        <h1>Архитектурная мебель из натурального камня и массива</h1>
+        <p>
+          Предметы интерьера с чистой геометрией и тактильными фактурами: букле, травертин, матированная латунь. Выберите материал и размер прямо в карточке товара.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Перейти в каталог</a>
+          <button class="btn-outline" onclick="applyPromoPreset()">Промокод FIRST10 (-10%)</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="prod_table.jpg" alt="Обеденный стол из травертина MONOLITH" />
+        <div class="hero-badge">
+          <strong>Стол MONOLITH TRAVERTINE</strong>
+          <span>от 148 000 ₽ · 3 размера и 2 породы камня</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="categoryTabs">
+          <button class="pill active" data-cat="all" onclick="setCat('all', this)">Все товары</button>
+          <button class="pill" data-cat="chairs" onclick="setCat('chairs', this)">Кресла и диваны</button>
+          <button class="pill" data-cat="tables" onclick="setCat('tables', this)">Столы</button>
+          <button class="pill" data-cat="lighting" onclick="setCat('lighting', this)">Свет</button>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="renderCatalog()">
+          <option value="default">Сортировка: По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-row">
+    <span>© 2026 FORMA — Демо интернет-магазина с конфигуратором и корзиной</span>
+    <a href="./" style="text-decoration: underline;">← Вернуться в портфолио Danstep101</a>
+  </div>
+</footer>
+
+<!-- Product Configurator Modal -->
+<div class="backdrop" id="productModal" onclick="if(event.target===this) closeProductModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeProductModal()" aria-label="Закрыть">&times;</button>
+    <div class="modal-img"><img id="mImg" src="prod_chair.jpg" alt="Товар FORMA" /></div>
+    <div class="modal-info">
+      <div>
+        <div class="product-cat" id="mCat"></div>
+        <h2 id="mTitle" style="font-size:24px; margin-top:4px;"></h2>
+      </div>
+      <p id="mDesc" style="font-size:14px; color:var(--muted);"></p>
+      <div class="opt-group">
+        <label>Отделка / Материал</label>
+        <div class="opt-pills" id="mMaterials"></div>
+      </div>
+      <div class="opt-group">
+        <label>Размер / Комплектация</label>
+        <div class="opt-pills" id="mSizes"></div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line); margin-top:auto;">
+        <div>
+          <span style="font-size:12px; color:var(--muted); display:block;">Итоговая цена</span>
+          <strong id="mPrice" style="font-size:22px;"></strong>
+        </div>
+        <button class="btn-primary" onclick="addConfiguredToCart()">В корзину</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this) closeCart()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3 style="font-size:18px;">Ваш заказ</h3>
+      <button onclick="closeCart()" style="border:none; background:transparent; font-size:24px; cursor:pointer;">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Промокод (например, FIRST10)" />
+        <button class="btn-outline" style="padding:0 14px; height:36px; font-size:12px;" onclick="applyPromo()">Применить</button>
+      </div>
+      <div class="sum-line"><span>Товары:</span><span id="subTotal">0 ₽</span></div>
+      <div class="sum-line" id="discountRow" style="display:none; color:var(--accent);"><span>Скидка 10% (FIRST10):</span><span id="discountVal">0 ₽</span></div>
+      <div class="sum-total"><span>Итого:</span><span id="grandTotal">0 ₽</span></div>
+      <form class="checkout-fields" onsubmit="submitOrder(event)">
+        <input type="text" id="custName" placeholder="Ваше имя" required />
+        <input type="tel" id="custPhone" placeholder="Телефон или @telegram" required />
+        <button type="submit" class="btn-primary" style="width:100%;">Оформить заказ</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const PRODUCTS = [
+    {
+      id: 'solis-chair',
+      cat: 'chairs',
+      catLabel: 'Кресла и диваны',
+      tag: 'Хит продаж',
+      title: 'Кресло SOLIS Boucle',
+      desc: 'Скульптурная монолитная форма на скрытом подиуме, обтянутая плотным бельгийским букле.',
+      basePrice: 64000,
+      img: 'prod_chair.jpg',
+      materials: [
+        { name: 'Букле Айвори', delta: 0 },
+        { name: 'Шерсть Тёплый Песок', delta: 6500 },
+        { name: 'Нубук Терракота', delta: 14000 }
+      ],
+      sizes: [
+        { name: 'Стандарт (82 см)', delta: 0 },
+        { name: 'Широкое Lounge (96 см)', delta: 11000 }
+      ]
+    },
+    {
+      id: 'monolith-table',
+      cat: 'tables',
+      catLabel: 'Столы',
+      tag: 'Сделано вручную',
+      title: 'Стол MONOLITH Travertine',
+      desc: 'Массивная столешница с фаской из натурального римского травертина на двух цилиндрических опорах.',
+      basePrice: 148000,
+      img: 'prod_table.jpg',
+      materials: [
+        { name: 'Римский травертин', delta: 0 },
+        { name: 'Светлый известняк', delta: 9000 },
+        { name: 'Тёмный орех / шпон', delta: -18000 }
+      ],
+      sizes: [
+        { name: '180 × 90 см', delta: 0 },
+        { name: '220 × 100 см', delta: 24000 },
+        { name: '260 × 105 см', delta: 46000 }
+      ]
+    },
+    {
+      id: 'aura-lamp',
+      cat: 'lighting',
+      catLabel: 'Свет',
+      tag: 'Новинка',
+      title: 'Подвес AURA Brass',
+      desc: 'Двухъярусный рассеиватель из матового опалового стекла на штанге из сатинированной латуни.',
+      basePrice: 38500,
+      img: 'prod_lamp.jpg',
+      materials: [
+        { name: 'Сатинированная латунь', delta: 0 },
+        { name: 'Воронёная бронза', delta: 3500 }
+      ],
+      sizes: [
+        { name: 'Плафон Ø 38 см', delta: 0 },
+        { name: 'Плафон Ø 52 см', delta: 9500 }
+      ]
+    },
+    {
+      id: 'khamovniki-sofa',
+      cat: 'chairs',
+      catLabel: 'Кресла и диваны',
+      tag: 'Под заказ · 21 день',
+      title: 'Модульный диван KHAMOVNIKI',
+      desc: 'Низкая архитектурная посадка с глубокими подушками и съёмными чехлами из льна и хлопка.',
+      basePrice: 185000,
+      img: 'arch_hero.jpg',
+      materials: [
+        { name: 'Натуральный лён', delta: 0 },
+        { name: 'Рогожка Камень', delta: 8000 },
+        { name: 'Велюр Шалфей', delta: 16000 }
+      ],
+      sizes: [
+        { name: '3-местный (240 см)', delta: 0 },
+        { name: 'Угловой (310 см)', delta: 54000 }
+      ]
+    },
+    {
+      id: 'patriki-island',
+      cat: 'tables',
+      catLabel: 'Столы',
+      tag: 'Индивидуальный размер',
+      title: 'Консоль и остров PATRIKI',
+      desc: 'Лаконичная обеденная или островная группа из камня и брашированного дуба для просторных кухонь.',
+      basePrice: 112000,
+      img: 'arch_project.jpg',
+      materials: [
+        { name: 'Белый дуб + камень', delta: 0 },
+        { name: 'Дымчатый ясень', delta: 12000 }
+      ],
+      sizes: [
+        { name: '160 × 75 см', delta: 0 },
+        { name: '200 × 85 см', delta: 19000 }
+      ]
+    },
+    {
+      id: 'solis-duo',
+      cat: 'lighting',
+      catLabel: 'Свет',
+      tag: 'Комплект',
+      title: 'Светильник LINEA Duo',
+      desc: 'Парный подвес для обеденной зоны или барного острова с тёплым диммируемым светом 2700K.',
+      basePrice: 69000,
+      img: 'prod_lamp.jpg',
+      materials: [
+        { name: 'Латунь + Опал', delta: 0 },
+        { name: 'Матовый чёрный металл', delta: -4000 }
+      ],
+      sizes: [
+        { name: 'Пара (2 подвеса)', delta: 0 },
+        { name: 'Трио (3 подвеса)', delta: 29000 }
+      ]
+    }
+  ];
+
+  let activeCat = 'all';
+  let activeProduct = null;
+  let selectedMatIdx = 0;
+  let selectedSizeIdx = 0;
+  let cart = [
+    { id: 'solis-chair', title: 'Кресло SOLIS Boucle', variant: 'Букле Айвори · Стандарт (82 см)', price: 64000, qty: 1, img: 'prod_chair.jpg' }
+  ];
+  let promoActive = false;
+
+  const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+
+  function setCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('#categoryTabs .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sort = document.getElementById('sortSelect').value;
+    let list = PRODUCTS.filter(p => (activeCat === 'all' || p.cat === activeCat) &&
+      (!q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+
+    if (sort === 'asc') list.sort((a, b) => a.basePrice - b.basePrice);
+    if (sort === 'desc') list.sort((a, b) => b.basePrice - a.basePrice);
+
+    const grid = document.getElementById('productGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1; padding:48px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:14px;">По вашему запросу товары не найдены. Попробуйте сбросить фильтр.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => `
+      <article class="product-card">
+        <div class="product-thumb" onclick="openProductModal('${p.id}')">
+          <img src="${p.img}" alt="${p.title}" loading="lazy" />
+          <span class="product-tag">${p.tag}</span>
+        </div>
+        <div class="product-body">
+          <span class="product-cat">${p.catLabel}</span>
+          <h3 class="product-title" onclick="openProductModal('${p.id}')">${p.title}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-foot">
+            <span class="product-price">от ${fmt(p.basePrice)}</span>
+            <button class="btn-card" onclick="openProductModal('${p.id}')">Выбрать параметры</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function openProductModal(id) {
+    activeProduct = PRODUCTS.find(p => p.id === id);
+    selectedMatIdx = 0;
+    selectedSizeIdx = 0;
+    document.getElementById('mImg').src = activeProduct.img;
+    document.getElementById('mCat').textContent = activeProduct.catLabel;
+    document.getElementById('mTitle').textContent = activeProduct.title;
+    document.getElementById('mDesc').textContent = activeProduct.desc;
+    renderModalOptions();
+    document.getElementById('productModal').classList.add('open');
+  }
+
+  function closeProductModal() {
+    document.getElementById('productModal').classList.remove('open');
+  }
+
+  function renderModalOptions() {
+    document.getElementById('mMaterials').innerHTML = activeProduct.materials.map((m, i) => `
+      <button class="opt-btn ${i === selectedMatIdx ? 'selected' : ''}" onclick="selectedMatIdx=${i}; renderModalOptions()">
+        ${m.name} ${m.delta ? (m.delta > 0 ? '+' + fmt(m.delta) : fmt(m.delta)) : ''}
+      </button>
+    `).join('');
+
+    document.getElementById('mSizes').innerHTML = activeProduct.sizes.map((s, i) => `
+      <button class="opt-btn ${i === selectedSizeIdx ? 'selected' : ''}" onclick="selectedSizeIdx=${i}; renderModalOptions()">
+        ${s.name} ${s.delta ? '+' + fmt(s.delta) : ''}
+      </button>
+    `).join('');
+
+    const price = activeProduct.basePrice + activeProduct.materials[selectedMatIdx].delta + activeProduct.sizes[selectedSizeIdx].delta;
+    document.getElementById('mPrice').textContent = fmt(price);
+  }
+
+  function addConfiguredToCart() {
+    const mat = activeProduct.materials[selectedMatIdx];
+    const sz = activeProduct.sizes[selectedSizeIdx];
+    const price = activeProduct.basePrice + mat.delta + sz.delta;
+    const variant = `${mat.name} · ${sz.name}`;
+    const existing = cart.find(c => c.id === activeProduct.id && c.variant === variant);
+    if (existing) existing.qty += 1;
+    else cart.push({ id: activeProduct.id, title: activeProduct.title, variant, price, qty: 1, img: activeProduct.img });
+
+    closeProductModal();
+    renderCart();
+    showToast(`Добавлено: ${activeProduct.title}`);
+  }
+
+  function renderCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartBadge').textContent = count;
+
+    const container = document.getElementById('cartItems');
+    if (!cart.length) {
+      container.innerHTML = '<div style="text-align:center; padding:48px 10px; color:var(--muted);">Корзина пока пуста.<br>Выберите товар и настройте параметры.</div>';
+    } else {
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.title}" />
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <strong style="font-size:14px;">${item.title}</strong>
+              <button onclick="removeItem(${idx})" style="border:none; background:transparent; color:var(--muted); cursor:pointer;">✕</button>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">${item.variant}</div>
+            <div class="qty-row">
+              <div class="qty-box">
+                <button onclick="changeQty(${idx}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty(${idx}, 1)">+</button>
+              </div>
+              <strong style="font-size:14px;">${fmt(item.price * item.qty)}</strong>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const disc = promoActive ? Math.round(sub * 0.1) : 0;
+    document.getElementById('subTotal').textContent = fmt(sub);
+    document.getElementById('discountRow').style.display = promoActive && sub > 0 ? 'flex' : 'none';
+    document.getElementById('discountVal').textContent = '−' + fmt(disc);
+    document.getElementById('grandTotal').textContent = fmt(sub - disc);
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function removeItem(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function applyPromo() {
+    const val = document.getElementById('promoInput').value.trim().toUpperCase();
+    if (val === 'FIRST10') {
+      promoActive = true;
+      renderCart();
+      showToast('Промокод FIRST10 применён: скидка 10%');
+    } else {
+      showToast('Попробуйте промокод FIRST10');
+    }
+  }
+
+  function applyPromoPreset() {
+    document.getElementById('promoInput').value = 'FIRST10';
+    promoActive = true;
+    renderCart();
+    openCart();
+    showToast('Промокод FIRST10 активирован!');
+  }
+
+  function openCart() { document.getElementById('cartDrawer').classList.add('open'); }
+  function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    if (!cart.length) {
+      showToast('Сначала добавьте товар в корзину');
+      return;
+    }
+    const name = document.getElementById('custName').value.trim();
+    cart = [];
+    promoActive = false;
+    document.getElementById('promoInput').value = '';
+    e.target.reset();
+    renderCart();
+    closeCart();
+    showToast(`Спасибо, ${name}! Демо-заказ успешно оформлен.`);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  renderCatalog();
+  renderCart();
+</script>
+</body>
+</html>

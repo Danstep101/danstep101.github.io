@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseAI — ИИ-ассистенты и Telegram-боты для бизнеса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #0B0F14;
+      --dark-card: #121821;
+      --dark-line: rgba(255, 255, 255, 0.1);
+      --light: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --emerald: #10B981;
+      --cobalt: #2563EB;
+      --cobalt-hover: #1D4ED8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--light);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-line);
+      color: #F8FAFC;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .back-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #CBD5E1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .back-pill:hover { color: #FFF; border-color: #FFF; }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: #94A3B8;
+    }
+    .nav-links a:hover { color: #FFF; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--cobalt);
+      color: #FFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* Hero + Bot Simulator */
+    .hero {
+      background: var(--dark);
+      color: #F8FAFC;
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34D399;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: #94A3B8;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--dark-line);
+    }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      color: #FFF;
+    }
+    .metric span {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    /* Interactive Bot Simulator Card */
+    .sim-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .sim-top {
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--dark-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .sim-chat {
+      height: 290px;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      animation: fadeUp 0.22s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--cobalt);
+      color: #FFF;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta {
+      font-size: 10px;
+      color: #94A3B8;
+      margin-top: 5px;
+    }
+    .sim-actions {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--dark-line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sim-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sim-btn:hover {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: var(--cobalt);
+      color: #FFF;
+    }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cobalt);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    /* ROI Calculator */
+    .roi-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .slider-wrap { margin-bottom: 24px; }
+    .slider-wrap:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+    .roi-result {
+      background: var(--dark);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .roi-big {
+      font-size: 36px;
+      font-weight: 700;
+      color: #34D399;
+      margin: 6px 0 18px;
+    }
+    .roi-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #94A3B8;
+      padding: 8px 0;
+      border-top: 1px solid var(--dark-line);
+    }
+    .roi-row strong { color: #FFF; }
+
+    /* Pricing */
+    .billing-toggle {
+      display: inline-flex;
+      background: var(--line);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+    .toggle-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .price-card.featured {
+      border-color: var(--cobalt);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.09);
+      position: relative;
+    }
+    .feat-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--cobalt);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .price-val { font-size: 32px; font-weight: 700; }
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #334155;
+      flex: 1;
+    }
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink);
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+    }
+    .modal-box input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .roi-box, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <div class="brand-wrap">
+      <a href="./" class="back-pill">← Портфолио</a>
+      <a href="#" class="logo"><span class="logo-dot"></span> PulseAI</a>
+    </div>
+    <nav class="nav-links">
+      <a href="#roi">Калькулятор ROI</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">Частые вопросы</a>
+    </nav>
+    <button class="btn-primary" onclick="openLeadModal('Демо-консультация')">Заказать внедрение</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="status-chip">● 99.9% uptime · Telegram + CRM + OpenAI/Gemini</span>
+        <h1>ИИ-боты, которые отвечают клиентам за 2 секунды и доводят до оплаты</h1>
+        <p class="hero-sub">
+          Внедряем умных Telegram-ассистентов и Mini Apps для записи, расчёта стоимости и приёма заявок 24/7 без раздутого штата операторов.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button class="btn-primary" onclick="openLeadModal('Пилотный запуск за 3 дня')">Запустить пилотный бот</button>
+          <a href="#roi" class="back-pill" style="padding:11px 18px; font-size:14px;">Посчитать окупаемость</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric"><strong>1.8 сек</strong><span>среднее время ответа</span></div>
+          <div class="metric"><strong>−68%</strong><span>рутины менеджеров</span></div>
+          <div class="metric"><strong>24/7</strong><span>передача лидов в CRM</span></div>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-top">
+          <strong>@PulseBusinessBot <span style="color:#34D399; font-weight:500;">· онлайн</span></strong>
+          <span class="mono" style="font-size:11px; color:#94A3B8;">live-симулятор</span>
+        </div>
+        <div class="sim-chat" id="simChat">
+          <div class="msg msg-bot">
+            Привет! Я демо-бот PulseAI. Нажмите любую кнопку ниже, чтобы проверить, как ассистент общается с вашими клиентами.
+            <div class="msg-meta">PulseAI Engine · ready</div>
+          </div>
+        </div>
+        <div class="sim-actions">
+          <button class="sim-btn" onclick="triggerScenario('book')">📅 Запись на услугу</button>
+          <button class="sim-btn" onclick="triggerScenario('calc')">🧮 Расчёт сметы</button>
+          <button class="sim-btn" onclick="triggerScenario('status')">📦 Статус заказа</button>
+          <button class="sim-btn" onclick="triggerScenario('human')">👤 Позвать менеджера</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roi" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Экономика автоматизации</span>
+        <h2>Сколько времени и денег сэкономит ИИ-бот в вашем бизнесе</h2>
+      </div>
+      <div class="roi-box">
+        <div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Обращений / диалогов в день</span>
+              <strong id="leadsVal" class="mono">45 диалогов</strong>
+            </div>
+            <input type="range" id="leadsRange" min="10" max="200" step="5" value="45" oninput="calcROI()" />
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Среднее время менеджера на заявку</span>
+              <strong id="minsVal" class="mono">8 минут</strong>
+            </div>
+            <input type="range" id="minsRange" min="2" max="25" step="1" value="8" oninput="calcROI()" />
+          </div>
+        </div>
+        <div class="roi-result">
+          <span style="font-size:12px; color:#94A3B8; text-transform:uppercase; letter-spacing:0.08em;">Экономия в месяц (при 70% автоматизации)</span>
+          <div class="roi-big mono" id="roiMoney">66 150 ₽</div>
+          <div class="roi-row"><span>Высвобождено часов:</span><strong id="roiHours" class="mono">126 ч/мес</strong></div>
+          <div class="roi-row"><span>Диалогов закрывает бот:</span><strong id="roiDialogs" class="mono">945 шт</strong></div>
+          <div class="roi-row"><span>Срок окупаемости:</span><strong class="mono">~11 дней</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section" style="padding-top:16px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:24px;">
+        <span class="section-kicker">Прозрачные условия</span>
+        <h2>Тарифы разработки и поддержки</h2>
+      </div>
+      <div class="billing-toggle">
+        <button class="toggle-btn active" id="btnMonthly" onclick="setBilling(false)">Разовый запуск / месяц</button>
+        <button class="toggle-btn" id="btnYearly" onclick="setBilling(true)">Годовой пакет (−20%)</button>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Старт</h3>
+          <div class="price-val mono" data-month="15 000 ₽" data-year="12 000 ₽">15 000 ₽</div>
+          <ul class="price-list">
+            <li>Telegram-бот с меню и квизом</li>
+            <li>Пересылка заявок в админ-чат</li>
+            <li>Выгрузка лидов в Google Таблицы</li>
+            <li>Базовая инструкция и деплой</li>
+          </ul>
+          <button class="btn-primary" style="background:#0F172A;" onclick="openLeadModal('Тариф Старт')">Выбрать Старт</button>
+        </div>
+        <div class="price-card featured">
+          <span class="feat-badge">Популярный</span>
+          <h3>Бизнес + ИИ</h3>
+          <div class="price-val mono" data-month="29 000 ₽" data-year="23 200 ₽">29 000 ₽</div>
+          <ul class="price-list">
+            <li>Всё из тарифа «Старт»</li>
+            <li>ИИ-консультант на базе знаний компании</li>
+            <li>Синхронизация с CRM / amoCRM / Bitrix24</li>
+            <li>Оплата в боте (ЮKassa / СБП)</li>
+          </ul>
+          <button class="btn-primary" onclick="openLeadModal('Тариф Бизнес + ИИ')">Выбрать Бизнес</button>
+        </div>
+        <div class="price-card">
+          <h3>Mini App + API</h3>
+          <div class="price-val mono" data-month="48 000 ₽" data-year="38 400 ₽">48 000 ₽</div>
+          <ul class="price-list">
+            <li>Полноценный веб-интерфейс в Telegram</li>
+            <li>Кастомный калькулятор и каталог</li>
+            <li>Личный кабинет и база SQLite/Postgres</li>
+            <li>Приоритетный мониторинг 24/7</li>
+          </ul>
+          <button class="btn-primary" style="background:#0F172A;" onclick="openLeadModal('Тариф Mini App + API')">Обсудить проект</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" style="padding-top:16px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:24px;">
+        <span class="section-kicker">FAQ</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">На чём работают боты и не упадут ли при нагрузке?<span>+</span></button>
+          <div class="faq-a">Используем чистый Python (aiogram / FastAPI) и SQLite/PostgreSQL на вашем VPS или контейнере. Код лёгкий, отвечает без задержек и стабильно держит сотни одновременных диалогов.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Что если ИИ-консультант не знает ответа на нестандартный вопрос?<span>+</span></button>
+          <div class="faq-a">В промпте и логике жёстко зашит fallback: ассистент не придумывает факты, а сразу переводит диалог в чат с живым менеджером с краткой сводкой по клиенту.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Сколько времени занимает запуск под ключ?<span>+</span></button>
+          <div class="faq-a">Типовой бот с заявками и таблицей готов за 2–3 дня, интеграция с ИИ и Telegram Mini App — 5–7 дней.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <span>© 2026 PulseAI — Демо SaaS-лендинга и симулятора Telegram-бота</span>
+    <a href="./" style="text-decoration: underline;">← Вернуться в портфолио Danstep101</a>
+  </div>
+</footer>
+
+<div class="modal-bg" id="leadModal" onclick="if(event.target===this) closeLeadModal()">
+  <div class="modal-box">
+    <button onclick="closeLeadModal()" style="position:absolute; top:14px; right:16px; border:none; background:transparent; font-size:22px; cursor:pointer;">&times;</button>
+    <h3 id="modalTitle" style="margin-bottom:8px;">Заявка на запуск</h3>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Оставьте контакт — покажем рабочий прототип под вашу нишу.</p>
+    <form onsubmit="submitLeadForm(event)">
+      <input type="text" id="leadTariff" readonly style="background:#F1F5F9; font-weight:600;" />
+      <input type="text" placeholder="Ваше имя" required />
+      <input type="text" placeholder="@telegram или телефон" required />
+      <button type="submit" class="btn-primary" style="width:100%;">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const SCENARIOS = {
+    book: {
+      user: 'Хочу записаться на консультацию на завтра',
+      bot: 'Свободные окна на завтра:<br>• <b>11:30</b> · • <b>15:00</b> · • <b>18:15</b><br>Напишите удобное время — сразу закреплю бронь и отправлю напоминание.',
+      meta: 'Google Calendar API · 0.6s'
+    },
+    calc: {
+      user: 'Сколько стоит лендинг с калькулятором?',
+      bot: 'Оценка по прайсу:<br>— Базовый лендинг + адаптив: <b>15 000 ₽</b><br>— Интерактивный калькулятор: <b>+4 000 ₽</b><br>Срок: 2–3 дня. Передать ТЗ разработчику?',
+      meta: 'Pricing Engine · 0.4s'
+    },
+    status: {
+      user: 'Проверить статус заказа #4821',
+      bot: 'Заказ <b>#4821</b> собран и передан в СДЭК.<br>Трек-номер: <span class="mono">1492038471</span>. Ожидаемая доставка: послезавтра до 18:00.',
+      meta: 'CRM Webhook · 0.5s'
+    },
+    human: {
+      user: 'Нужен живой менеджер по нестандартному ТЗ',
+      bot: 'Передаю диалог старшему специалисту с историей переписки. Среднее время подключения — 3 минуты.',
+      meta: 'Operator Handoff · Telegram Group'
+    }
+  };
+
+  function triggerScenario(key) {
+    const s = SCENARIOS[key];
+    const chat = document.getElementById('simChat');
+    const u = document.createElement('div');
+    u.className = 'msg msg-user';
+    u.textContent = s.user;
+    chat.appendChild(u);
+    chat.scrollTop = chat.scrollHeight;
+
+    setTimeout(() => {
+      const b = document.createElement('div');
+      b.className = 'msg msg-bot';
+      b.innerHTML = `${s.bot}<div class="msg-meta">${s.meta}</div>`;
+      chat.appendChild(b);
+      chat.scrollTop = chat.scrollHeight;
+    }, 320);
+  }
+
+  function calcROI() {
+    const leads = Number(document.getElementById('leadsRange').value);
+    const mins = Number(document.getElementById('minsRange').value);
+    document.getElementById('leadsVal').textContent = `${leads} диалогов`;
+    document.getElementById('minsVal').textContent = `${mins} минут`;
+
+    const autoDialogs = Math.round(leads * 30 * 0.7);
+    const savedHours = Math.round((autoDialogs * mins) / 60);
+    const savedRub = savedHours * 525;
+
+    document.getElementById('roiDialogs').textContent = `${autoDialogs.toLocaleString('ru-RU')} шт`;
+    document.getElementById('roiHours').textContent = `${savedHours} ч/мес`;
+    document.getElementById('roiMoney').textContent = `${savedRub.toLocaleString('ru-RU')} ₽`;
+  }
+
+  function setBilling(isYearly) {
+    document.getElementById('btnMonthly').classList.toggle('active', !isYearly);
+    document.getElementById('btnYearly').classList.toggle('active', isYearly);
+    document.querySelectorAll('.price-val').forEach(el => {
+      el.textContent = isYearly ? el.dataset.year : el.dataset.month;
+    });
+  }
+
+  function openLeadModal(tariff) {
+    document.getElementById('leadTariff').value = tariff;
+    document.getElementById('leadModal').classList.add('open');
+  }
+  function closeLeadModal() { document.getElementById('leadModal').classList.remove('open'); }
+  function submitLeadForm(e) {
+    e.preventDefault();
+    closeLeadModal();
+    e.target.reset();
+    alert('Демо-заявка принята! Для реального заказа напишите @Danstep101 в Telegram.');
+  }
+
+  calcROI();
+</script>
+</body>
+</html>
